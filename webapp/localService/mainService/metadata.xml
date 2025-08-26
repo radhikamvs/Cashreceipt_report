@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZFI_CASHRECEIPT_RP_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="CrnRequest" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Crn"/>
+                    <PropertyRef Name="Itemno"/>
+                </Key>
+                <Property Name="Crn" Type="Edm.String" Nullable="false" MaxLength="7" sap:unicode="false" sap:label="CRN/VDCK" sap:creatable="false" sap:updatable="false" sap:sortable="false"/>
+                <Property Name="Itemno" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Item Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Checknumber" Type="Edm.String" Nullable="false" MaxLength="13" sap:unicode="false" sap:label="Check number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Payeename" Type="Edm.String" Nullable="false" MaxLength="35" sap:unicode="false" sap:label="Payee Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Checkamount" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Check Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Depositdate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Deposit Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Assignedamt" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Assigned Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Memberid" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Member ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Claimnumber" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Claim Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Groupdesc" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Group" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Person" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Latestnotes" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Additional Notes" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="GetReceiptDetails" Relationship="ZFI_CASHRECEIPT_RP_SRV.HeaderToItems" FromRole="FromRole_HeaderToItems" ToRole="ToRole_HeaderToItems"/>
+            </EntityType>
+            <EntityType Name="ReceiptDetails" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Crn"/>
+                </Key>
+                <Property Name="Crn" Type="Edm.String" Nullable="false" MaxLength="7" sap:unicode="false" sap:label="Cash Receipt Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Itemno" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Item Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Claimnumber" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Claim Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Assignedamt" Type="Edm.Decimal" Nullable="false" Precision="14" Scale="3" sap:unicode="false" sap:label="Amount" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Memberid" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Member ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Providerid" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Supplier" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Prn" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Payment Reduction" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Asgngroup" Type="Edm.String" Nullable="false" MaxLength="6" sap:unicode="false" sap:label="Group" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Task" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Task" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Notes" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Additional Notes" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Latestnote" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Additional Notes" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="CrnRequest" Relationship="ZFI_CASHRECEIPT_RP_SRV.HeaderToItems" FromRole="ToRole_HeaderToItems" ToRole="FromRole_HeaderToItems"/>
+            </EntityType>
+            <EntityType Name="Group" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Key"/>
+                </Key>
+                <Property Name="Key" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="KEY" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="VALUE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Task" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Key"/>
+                </Key>
+                <Property Name="Key" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="KEY" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="VALUE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Attachments" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Crn"/>
+                    <PropertyRef Name="AttachmentNo"/>
+                </Key>
+                <Property Name="Crn" Type="Edm.String" Nullable="false" MaxLength="7" sap:unicode="false" sap:label="Cash Receipt Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AttachmentNo" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Attachment Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Uploadedby" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="User Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Isremovable" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Boolean Variable (X=True, -=False, Space=Unknown)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FileName" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FileType" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FileSize" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="FILE_SIZE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FileContent" Type="Edm.Binary" Nullable="false" sap:unicode="false" sap:label="FILE_CONTENT" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <ComplexType Name="LockStatus">
+                <Property Name="MessageText" Type="Edm.String" Nullable="false" MaxLength="250" sap:label="Message Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Msgid" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Message ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Msgty" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Message Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Msgno" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Message Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Msgv1" Type="Edm.String" Nullable="false" MaxLength="50" sap:label="Message Variable" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Msgv2" Type="Edm.String" Nullable="false" MaxLength="50" sap:label="Message Variable" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Msgv3" Type="Edm.String" Nullable="false" MaxLength="50" sap:label="Message Variable" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Msgv4" Type="Edm.String" Nullable="false" MaxLength="50" sap:label="Message Variable" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </ComplexType>
+            <Association Name="HeaderToItems" sap:content-version="1">
+                <End Type="ZFI_CASHRECEIPT_RP_SRV.CrnRequest" Multiplicity="1" Role="FromRole_HeaderToItems"/>
+                <End Type="ZFI_CASHRECEIPT_RP_SRV.ReceiptDetails" Multiplicity="*" Role="ToRole_HeaderToItems"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_HeaderToItems">
+                        <PropertyRef Name="Itemno"/>
+                        <PropertyRef Name="Crn"/>
+                    </Principal>
+                    <Dependent Role="ToRole_HeaderToItems">
+                        <PropertyRef Name="Itemno"/>
+                        <PropertyRef Name="Crn"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZFI_CASHRECEIPT_RP_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="CrnRequestSet" EntityType="ZFI_CASHRECEIPT_RP_SRV.CrnRequest" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="ReceiptDetailsSet" EntityType="ZFI_CASHRECEIPT_RP_SRV.ReceiptDetails" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="GroupSet" EntityType="ZFI_CASHRECEIPT_RP_SRV.Group" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="TaskSet" EntityType="ZFI_CASHRECEIPT_RP_SRV.Task" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="AttachmentsSet" EntityType="ZFI_CASHRECEIPT_RP_SRV.Attachments" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="HeaderToItemsSet" Association="ZFI_CASHRECEIPT_RP_SRV.HeaderToItems" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="CrnRequestSet" Role="FromRole_HeaderToItems"/>
+                    <End EntitySet="ReceiptDetailsSet" Role="ToRole_HeaderToItems"/>
+                </AssociationSet>
+            </EntityContainer>
+            <atom:link rel="self" href="https://vhbcbdv1ci.hec.bcbsmn.com:44300/sap/opu/odata/sap/ZFI_CASHRECEIPT_RP_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://vhbcbdv1ci.hec.bcbsmn.com:44300/sap/opu/odata/sap/ZFI_CASHRECEIPT_RP_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,174 @@
+<mvc:View controllerName="bcbsmn.com.cashreceiptreport.controller.Workingcash"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.uxap"
+    xmlns:u="sap.ui.unified"
+    xmlns:semantic="sap.m.semantic"
+    xmlns:m="sap.m"
+    xmlns:f="sap.f"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:upload="sap.m.upload"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core">
+    <semantic:SemanticPage id="page">
+        <semantic:subHeader>
+            <m:OverflowToolbar id="oft1">
+                <m:ToolbarSpacer id="oftspace"/>
+                <m:Button id="btnBack" text="Back" type="Emphasized" press="onBack"/>
+            </m:OverflowToolbar>
+        </semantic:subHeader>
+        <semantic:content>
+            <ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="false">
+                <sections>
+                    <ObjectPageSection id="opsWorkingcash" title="Working Cash" titleUppercase="false">
+                        <subSections>
+                            <ObjectPageSubSection id="opss1">
+                                <blocks>
+                                    <form:SimpleForm id="sfworkingcash" layout="ColumnLayout" width="100%" editable="false" columnsM="2" columnsL="3">
+                                        <form:content>
+                                            <m:Label id="lblCrn" text="CRN" />
+                                            <m:Input id="fcrn" width="200px" enabled="false" value="{workingCashModel>/Crn}" />
+                                            <m:Label id="lblimage" text="Image Number" />
+                                            <m:Input id="fimage" width="200px" maxLength="12" enabled="false" value="{ path:'workingCashModel>/Imagenumber', type: 'sap.ui.model.type.Integer' }" />
+                                        </form:content>
+                                    </form:SimpleForm>
+                                </blocks>
+                            </ObjectPageSubSection>
+                        </subSections>
+                    </ObjectPageSection>
+                    <ObjectPageSection id="opsReceiptinfo" title="Receipt Information" titleUppercase="false">
+                        <subSections>
+                            <ObjectPageSubSection id="opss2">
+                                <blocks>
+                                    <form:SimpleForm id="sfreceiptinfo" layout="ColumnLayout" width="100%" editable="true" columnsM="2" columnsL="3">
+                                        <form:content>
+                                            <m:Label id="lblcheck" text="Check Number" />
+                                            <m:Input id="fcheck" width="200px" maxLength="7" enabled="false" value="{ path: 'workingCashModel>/Checknumber', type: 'sap.ui.model.type.String' }" />
+                                            <m:Label id="lblDepdate" text="Deposit Date" />
+                                            <m:DatePicker id="fdepositdt" width="200px" enabled="false" value="{ path: 'workingCashModel>/Depositdate' , type: 'sap.ui.model.type.Date' , formatOptions: { pattern: 'MM/dd/yyyy' , UTC: true } }" />
+                                            <m:Label id="lblcmsdate" text="CMS Close Date" />
+                                            <m:DatePicker id="fcmsdt" width="200px" enabled="false" value="{ path: 'workingCashModel>/Cmsclosedate' , type: 'sap.ui.model.type.Date' , formatOptions: { pattern: 'MM/dd/yyyy' , UTC: true } }" />
+                                            <m:Label id="lblamount" text="Check Amount" />
+                                            <m:Input id="famount" width="200px" enabled="false" value="{ path: 'workingCashModel>/Checkamount', type: 'sap.ui.model.type.Float', formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 } }" />
+                                            <m:Label id="lblbalanceamt" text="Remaining Balance" />
+                                            <m:Input id="fbalanceamt" width="200px" enabled="false" value="{ path: 'workingCashModel>/Balanceamt', type: 'sap.ui.model.type.Float', formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 } }" />
+                                            <m:Label id="lblasgnamt" text="Assigned Amount" />
+                                            <m:Input id="fasgnamt" width="200px" enabled="false" value="{ path: 'workingCashModel>/Assignedamt' , type: 'sap.ui.model.type.Float', formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 } }" />
+                                            <m:Label id="lblcaseno" text="Case Number" />
+                                            <m:Input id="fcaseno" width="200px" maxLength="15" enabled="false" value="{ path:'workingCashModel>/Casenumber', type:'sap.ui.model.type.String' }" />
+                                            <m:Label id="lblPerson" text="Person" />
+                                            <m:Input id="fperson" width="200px" type="Text" enabled="false" value="{workingCashModel>/Person}"/>
+                                        </form:content>
+                                    </form:SimpleForm>
+                                </blocks>
+                            </ObjectPageSubSection>
+                        </subSections>
+                    </ObjectPageSection>
+                    <ObjectPageSection id="opsPayeeinfo" title="Payee Information" titleUppercase="false">
+                        <subSections>
+                            <ObjectPageSubSection id="opss3">
+                                <blocks>
+                                    <form:SimpleForm id="sf3" layout="ColumnLayout" width="100%" editable="true" columnsM="2" columnsL="3">
+                                        <form:content>
+                                            <m:Label id="lblPayeename" text="Payee Name" />
+                                            <m:Input id="fpayeename" width="250px" enabled="false" maxLength="35" value="{workingCashModel>/Payeename}"/>
+                                            <m:Label id="lblpayeeid" text="Payee ID" />
+                                            <m:Input id="fpayeeid" enabled="false" width="200px" value="{ path: 'workingCashModel>/Payeeid', type: 'sap.ui.model.type.String'}"/>
+                                            <m:Label id="lblpayeeadd" text="Street Address" />
+                                            <m:Input id="fpayeeadd" enabled="false" width="250px" value="{workingCashModel>/Street}" />
+                                            <m:Label id="lblpayeecity" text="City" />
+                                            <m:Input id="fpayeecity" enabled="false" width="200px" value="{workingCashModel>/City}" />
+                                            <m:Label id="lblstate" text="State"/>
+                                            <m:Input id="fstate" enabled="false" width="130px" value="{workingCashModel>/State}" />
+                                            <m:Label id="lblpayeezip" text="Zip"/>
+                                            <m:Input id="fpayeezip" enabled="false" width="130px" value="{ path: 'workingCashModel>/Zip', type: 'sap.ui.model.type.String' }"/>
+                                        </form:content>
+                                    </form:SimpleForm>
+                                </blocks>
+                            </ObjectPageSubSection>
+                        </subSections>
+                    </ObjectPageSection>
+                    <ObjectPageSection id="opsReceiptdetails" title="Receipt Details" titleUppercase="false">
+                        <subSections>
+                            <ObjectPageSubSection id="opsrd">
+                                <blocks>
+                                    <t:Table id="detailstable" rows="{ path: 'workingCashModel>/GetReceiptDetails/results' }" selectionMode="None" ariaLabelledBy="title">
+                                        <t:columns>
+                                            <t:Column id="colTask"  >
+                                                <m:Label id="lblTask" text="Task" />
+                                                <t:template>
+                                                    <m:Input id="ipTaskdesc" value="{workingCashModel>Taskdesc}" enabled="false"/>
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column id="colClaimno" width="150px">
+                                                <m:Label id="lblClaimno" text="Claim Number"/>
+                                                <t:template>
+                                                    <m:Input id="ipCrn" value="{workingCashModel>Claimnumber}" enabled="false"/>
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column id="colAssignedamt" width="150px">
+                                                <m:Label id="lblAssignedamt" text="Assigned Amount"/>
+                                                <t:template>
+                                                    <m:Input id="ipAssignamt" value="{ path: 'workingCashModel>Assignedamt', type: 'sap.ui.model.type.Float', formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 } }" enabled="false" />
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column id="colMemberid" width="150px">
+                                                <m:Label id="lblMemberid" text="Member ID"/>
+                                                <t:template>
+                                                    <m:Input id="ipMemberid" value="{workingCashModel>Memberid}" enabled="false"/>
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column id="colProviderid" width="150px">
+                                                <m:Label id="lblProviderid" text="Provider ID"/>
+                                                <t:template>
+                                                    <m:Input id="ipProviderid" value="{workingCashModel>Providerid}" enabled="false"/>
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column id="colPrn" width="150px">
+                                                <m:Label id="lblPrn" text="BCBS Refund Check #" tooltip="BCBS Refund Check #"/>
+                                                <t:template>
+                                                    <m:Input id="ipPrn" value="{workingCashModel>Prn}" enabled="false"/>
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column id="colAsgngroup" width="150px">
+                                                <m:Label id="lblAsgngroup" text="Group" />
+                                                <t:template>
+                                                    <m:Input id="ipGroupdesc" value="{workingCashModel>Groupdesc}" enabled="false"/>
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column id="colNotes">
+                                                <m:Label id="lblNotes" text="Comments"/>
+                                                <t:template>
+                                                    <m:Input id="ipNotes" value="{workingCashModel>Latestnote}" enabled="false"/>
+                                                </t:template>
+                                            </t:Column>
+                                            <t:Column id="colExpandnotes" width="50px">
+                                                <m:Label id="lblExpandnotes"/>
+                                                <t:template>
+                                                    <m:Button id="bexpandnotes" icon="sap-icon://zoom-in" tooltip="View Comments" press="onViewComments"/>
+                                                </t:template>
+                                            </t:Column>
+                                        </t:columns>
+                                    </t:Table>
+                                </blocks>
+                            </ObjectPageSubSection>
+                        </subSections>
+                    </ObjectPageSection>
+                    <ObjectPageSection id="opsAttachments" title="Attachments" titleUppercase="false">
+                        <subSections>
+                            <ObjectPageSubSection id="ops5">
+                                <blocks>
+                                    <m:UploadCollection id="idAttach" maximumFilenameLength="100" multiple="false" uploadButtonInvisible="true" uploadEnabled="false" mode="None" items="{ path: 'attachModel>/items', templateShareable: true }" uploadUrl="/sap/opu/odata/sap/ZFI_CASHRECEIPT_FI_SRV/AttachmentsSet">
+                                        <m:items>
+                                            <m:UploadCollectionItem id="ua" documentId="{attachModel>AttachmentNo}" fileName="{attachModel>FileName}" mimeType="{attachModel>FileType}" thumbnailUrl="" url="{parts:[{path:'attachModel>Crn'},{path:'attachModel>AttachmentNo'}], formatter: '.formatter.getUrl'}" enableEdit="false" enableDelete="false" visibleDelete="false" visibleEdit="false"/>
+                                        </m:items>
+                                    </m:UploadCollection>
+                                </blocks>
+                            </ObjectPageSubSection>
+                        </subSections>
+                    </ObjectPageSection>
+                </sections>
+            </ObjectPageLayout>
+        </semantic:content>
+    </semantic:SemanticPage>
+</mvc:View>

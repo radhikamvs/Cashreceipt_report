@@ -1,0 +1,166 @@
+<mvc:View controllerName="bcbsmn.com.cashreceiptreport.controller.Main"
+    xmlns:f="sap.f"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:semantic="sap.m.semantic"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:svm="sap.ui.comp.smartvariants"
+    xmlns:core="sap.ui.core"
+    xmlns:t="sap.ui.table" height="100%">
+    <f:DynamicPage id="Main" headerExpanded="true" backgroundDesign="Solid">
+        <f:header>
+            <f:DynamicPageHeader id="dph" pinnable="true">
+                <f:content>
+                    <fb:FilterBar id="fbGlExtract" filterContainerWidth="8rem" search="onSearch" clear="onClear" showClearButton="true" showClearOnFB="true" useToolbar="false" showFilterConfiguration="false">
+                        <fb:filterGroupItems>
+                            <fb:FilterGroupItem id="fgiCrn" groupName="INTERNAL" name="crn" label="CRN/VDCK" partOfCurrentVariant="false" visibleInFilterBar="true">
+                                <fb:control>
+                                    <Input id="fcCrn" maxLength="7" />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem id="fgiCheckno" groupName="INTERNAL" name="checkno" label="Check Number" partOfCurrentVariant="false" visibleInFilterBar="true">
+                                <fb:control>
+                                    <Input id="fcCheckno" maxLength="13" />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem id="fgiMemberid" groupName="INTERNAL" name="memberid" label="Member Id" partOfCurrentVariant="false" visibleInFilterBar="true">
+                                <fb:control>
+                                    <Input id="fcMemberid" maxLength="15" />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem id="fgiClaimno" groupName="INTERNAL" name="claimno" label="Claim Number" partOfCurrentVariant="false" visibleInFilterBar="true">
+                                <fb:control>
+                                    <Input id="fcClaimno" maxLength="15" />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem id="fgiCreatedby" groupName="INTERNAL" name="CreatedBy" label="Claim Entered By" partOfCurrentVariant="true" visibleInFilterBar="true">
+                                <fb:control>
+                                    <MultiComboBox id="fcCreatedBy" showSecondaryValues="true" items="{ path: '/UserListSet', sorter: { path: 'Name' } }">
+                                        <core:ListItem id="createdby" key="{Userid}" text="{Name}" additionalText="{Userid}" />
+                                    </MultiComboBox>
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                            <fb:FilterGroupItem id="fgiDate" groupName="INTERNAL" name="Date" label="Claim Entered On" partOfCurrentVariant="false" visibleInFilterBar="true">
+                                <fb:control>
+                                    <DateRangeSelection id="fcCreatedOn" displayFormat="MM/dd/yyyy" />
+                                </fb:control>
+                            </fb:FilterGroupItem>
+                        </fb:filterGroupItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <t:Table id="resultsTable" rows="{
+                    path: '/CrnRequestSet',
+                    parameters: {
+                        operationMode: 'Client'
+                    },
+                    sorter: {
+                        path: 'Depositdate',
+                        descending: true
+                    }
+                }" enableCellFilter="true" visibleRowCount="15" threshold="500" alternateRowColors="true" selectionMode="None" ariaLabelledBy="title" enableBusyIndicator="true" busyIndicatorDelay="0">
+                <t:extension>
+                    <OverflowToolbar id="tlbar" style="Clear">
+                        <Title id="tTabHeader" level="H3" text="Results"/>
+                        <ToolbarSpacer id="spacer" />
+                        <Button id="bexcel" icon="sap-icon://excel-attachment" tooltip="Download to Excel" press="onExcelDownload"/>
+                    </OverflowToolbar>
+                </t:extension>
+                <t:columns>
+                    <t:Column id="colCrn" tooltip="CRN/VDCK" width="6rem" filterProperty="Crn" sortProperty="Crn">
+                        <Label id="lblcrn" text="CRN/VDCK" />
+                        <t:template>
+                            <Link id ="linkCrn" text="{Crn}" press="onDisplayCrn" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colcheckno" tooltip="Check Number" width="7rem" filterProperty="Checknumber" sortProperty="Checknumber">
+                        <Label id="lblcheckno" text="Check Number"/>
+                        <t:template>
+                            <Text id="txtCheckno" text="{Checknumber}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colpayeename" tooltip="Payee Name" width="9rem" filterProperty="Payeename" sortProperty="Payeename">
+                        <Label id="lblpayeename" text="Payee Name"/>
+                        <t:template>
+                            <Text id="txtpayeename" text="{Payeename}" wrapping="true"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colcheckamt" tooltip="Check Amount" width="7rem" hAlign="End" filterProperty="Checkamount" filterOperator="EQ" sortProperty="Checkamount">
+                        <Label id="lblCheckamt" text="Check Amount"/>
+                        <t:template>
+                            <Text id="txtAmount" text="{ path: 'Checkamount', type:'sap.ui.model.type.Float'}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colDepositdate" tooltip="Deposit Date" width="6rem" filterProperty="Depositdate" filterType="\{type: 'sap.ui.model.type.DateTime', formatOptions: \{pattern: 'MM/dd/yyyy',UTC: true\}, constraints: \{displayFormat: 'Date'\}\}" sortProperty="Depositdate">
+                        <Label id="lblDepositdate" text="Deposit Date"/>
+                        <t:template>
+                            <Text id="txtDepositdt" text="{ path: 'Depositdate', type : 'sap.ui.model.odata.type.DateTime', constraints : {displayFormat : 'Date'}, formatOptions: { pattern: 'MM/dd/yyyy', UTC: true }}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colassignedamt" tooltip="Assigned Amount" width="7rem" hAlign="End" filterProperty="Assignedamt" filterOperator="EQ" sortProperty="Assignedamt">
+                        <Label id="lblassignedamt" text="Assigned Amount"/>
+                        <t:template>
+                            <Text id="txtAsgnamt" text="{ path: 'Assignedamt', type:'sap.ui.model.type.Float'}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colmemberid" tooltip="Member Id" width="7rem" filterProperty="Memberid" sortProperty="Memberid">
+                        <Label id="lblmemberid" text="Member Id"/>
+                        <t:template>
+                            <Text id="txtmemberid" text="{Memberid}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colclaimnumber" tooltip="Claim Number" width="7rem" filterProperty="Claimnumber" sortProperty="Claimnumber">
+                        <Label id="lblclaimnumber" text="Claim Number"/>
+                        <t:template>
+                            <Text id="txtclaimnumber" text="{Claimnumber}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colbcbsrefundchk" tooltip="BCBS Refund Check #" width="10rem" filterProperty="Prn" sortProperty="Prn">
+                        <Label id="lblbcbsrefundchk" text="BCBS Refund Check #"/>
+                        <t:template>
+                            <Text id="txtbcbsrefundchk" text="{Prn}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="coltask" tooltip="Task" width="8rem" filterProperty="Taskdesc" sortProperty="Taskdesc">
+                        <Label id="lbltask" text="Task"/>
+                        <t:template>
+                            <Text id="txttask" text="{Taskdesc}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colgroup" tooltip="Group" width="7rem" filterProperty="Groupdesc" sortProperty="Groupdesc">
+                        <Label id="lblgroup" text="Group"/>
+                        <t:template>
+                            <Text id="txtGroup" text="{Groupdesc}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colperson" tooltip="Person" width="5rem" filterProperty="Person" sortProperty="Person">
+                        <Label id="lblperson" text="Person"/>
+                        <t:template>
+                            <Text id="txtPerson" text="{Person}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colLatestNotes" tooltip="Latest Notes" width="9rem" filterProperty="Latestnote" sortProperty="Latestnote">
+                        <Label id="lblLatestNotes" text="Latest Notes" />
+                        <t:template>
+                            <Text id="txtLatestNotes" text="{Latestnote}" wrapping="true"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colCreatedBy" tooltip="Claim Entered By" width="8rem" filterProperty="Emnam" sortProperty="Emnam">
+                        <Label id="lblCreatedBy" text="Claim Entered By" />
+                        <t:template>
+                            <Text id="txtCreatedBy" text="{Emnam}" wrapping="true"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column id="colCreatedOn" tooltip="Claim Entered On" width="9rem" filterProperty="Erdat" filterType="\{type: 'sap.ui.model.type.DateTime', formatOptions: \{pattern: 'MM/dd/yyyy',UTC: true\}, constraints: \{displayFormat: 'Date'\}\}" sortProperty="Erdat">
+                        <Label id="lblCreatedOn" text="Claim Entered On"/>
+                        <t:template>
+                            <Text id="txtCreatedOn" text="{ path: 'Erdat', type : 'sap.ui.model.odata.type.DateTime', constraints : {displayFormat : 'Date'}, formatOptions: { pattern: 'MM/dd/yyyy', UTC: true }}" />
+                        </t:template>
+                    </t:Column>
+                </t:columns>
+            </t:Table>
+        </f:content>
+    </f:DynamicPage >
+</mvc:View>
